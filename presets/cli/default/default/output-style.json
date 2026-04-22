@@ -1,0 +1,53 @@
+{
+  "$schema": "cli-style/v1",
+  "$metadata": {
+    "preset": "cli/default/default",
+    "description": "현대 트루컬러 터미널 기본 CLI 스타일. 간결·직설.",
+    "locale": "ko-KR",
+    "a11y": "no-color-only-info",
+    "targetTerm": "modern-truecolor",
+    "assumed": ["spinner.frames"]
+  },
+  "color": {
+    "semantic": {
+      "success":   { "fg": "#00C853", "bold": true },
+      "error":     { "fg": "#D32F2F", "bold": true },
+      "warning":   { "fg": "#F9A825" },
+      "info":      { "fg": "#0288D1" },
+      "muted":     { "fg": "#9E9E9E" },
+      "highlight": { "fg": "#00BCD4", "underline": true }
+    },
+    "syntax": {
+      "keyword": "#C678DD",
+      "string":  "#98C379",
+      "number":  "#D19A66",
+      "comment": "#5C6370"
+    }
+  },
+  "icon": {
+    "success": "✓",
+    "error":   "✗",
+    "warning": "⚠",
+    "info":    "ℹ",
+    "arrow":   "→",
+    "bullet":  "•",
+    "fallback_mono": {
+      "success": "[OK]",
+      "error":   "[FAIL]",
+      "warning": "[WARN]",
+      "info":    "[INFO]"
+    }
+  },
+  "layout": {
+    "table":    { "border": "light", "padding": 1 },
+    "indent":   { "step": 2, "char": " " },
+    "maxWidth": 100
+  },
+  "spinner": {
+    "frames":   ["⠋","⠙","⠹","⠸","⠼","⠴","⠦","⠧","⠇","⠏"],
+    "interval": 80
+  },
+  "progress": {
+    "bar": { "filled": "█", "empty": "░", "width": 40 }
+  }
+}

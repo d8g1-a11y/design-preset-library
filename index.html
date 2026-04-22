@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Design Presets · Deep8Global Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --canvas:     #14110F;
+    --surface:    #1C1815;
+    --card-a:     rgba(36,32,28,0.65);
+    --card-b:     rgba(20,17,15,0.65);
+    --border:     rgba(240,235,229,0.08);
+    --border-hi:  rgba(240,235,229,0.22);
+    --ink:        #F0EBE5;
+    --ink-2:      #C1B6AC;
+    --ink-3:      #8A7F75;
+    --ink-4:      #5A5149;
+    --wine:       #8B1A2F;
+    --wine-soft:  rgba(139,26,47,0.10);
+    --cream:      #F5F5F0;
+    --accent-warm:#D4B09A;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 70% 50% at 15% 0%, rgba(139,26,47,0.10) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 40% at 85% 100%, rgba(212,176,154,0.06) 0%, transparent 60%),
+      var(--canvas);
+    color: var(--ink);
+    font-family: Inter, 'Noto Sans KR', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 64px 48px 48px; }
+
+  header { margin-bottom: 48px; }
+  .brand {
+    font-family: Fraunces, serif;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .brand .infinity {
+    font-size: 30px;
+    font-style: italic;
+    background: linear-gradient(135deg, var(--accent-warm) 0%, var(--cream) 45%, var(--wine) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 2px;
+  }
+  .tagline {
+    font-family: Fraunces, serif;
+    font-style: italic;
+    color: var(--ink-3);
+    font-size: 14px;
+    margin-bottom: 40px;
+    letter-spacing: 0.01em;
+  }
+  h1 {
+    font-family: Fraunces, serif;
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    color: var(--ink);
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  h1::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 36px;
+    background: var(--wine);
+    border-radius: 2px;
+    transform: translateY(4px);
+  }
+  .subtitle { color: var(--ink-3); font-size: 15px; margin-bottom: 48px; letter-spacing: 0.01em; }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .category-card {
+    background: linear-gradient(180deg, var(--card-a), var(--card-b));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .category-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-hi), transparent);
+  }
+  .category-card:hover {
+    border-color: var(--border-hi);
+    transform: translateY(-2px);
+    box-shadow:
+      0 8px 32px rgba(0,0,0,0.4),
+      0 0 0 1px rgba(139,26,47,0.15);
+  }
+  .category-card.empty {
+    opacity: 0.5;
+  }
+  .category-card.empty:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .cat-icon {
+    font-family: Fraunces, serif;
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--accent-warm) 0%, var(--cream) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .cat-name {
+    font-family: Fraunces, serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .cat-desc {
+    color: var(--ink-3);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    min-height: 42px;
+  }
+  .cat-stats {
+    display: flex;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .stat {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .stat-num {
+    font-family: Fraunces, serif;
+    font-weight: 600;
+    color: var(--ink-2);
+    font-size: 18px;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .stat-label { color: var(--ink-4); }
+  .cat-arrow {
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    color: var(--ink-4);
+    transition: all 0.3s;
+    font-size: 14px;
+  }
+  .category-card:hover .cat-arrow {
+    color: var(--wine);
+    transform: translate(4px, -4px);
+  }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    color: var(--ink-4);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 720px) {
+    .container { padding: 40px 20px 32px; }
+    h1 { font-size: 34px; }
+    h1::before { height: 26px; }
+    .brand { font-size: 22px; }
+    .brand .infinity { font-size: 26px; }
+    .tagline { font-size: 13px; margin-bottom: 32px; }
+    .subtitle { font-size: 13px; margin-bottom: 32px; }
+    header { margin-bottom: 32px; }
+    .category-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .category-card { padding: 22px; }
+    footer { margin-top: 48px; padding-top: 20px; font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="brand">Deep<span class="infinity">∞</span>Global</div>
+    <div class="tagline">∞ 깊이에서 길어 올린 이야기, 매달 한 권의 큐레이션.</div>
+    <h1>Design Presets</h1>
+    <p class="subtitle">개인 톤앤매너 라이브러리 · 카테고리별 탐색 → 서브타입 → 프리셋 비교</p>
+  </header>
+
+  <div class="category-grid">
+
+    <a class="category-card" href="presets/web-app/index.html">
+      <div class="cat-arrow">↗</div>
+      <div class="cat-icon">W</div>
+      <div class="cat-name">Web App</div>
+      <div class="cat-desc">웹·앱 GUI 애플리케이션 (SaaS · 대시보드 · 랜딩 · 모바일)</div>
+      <div class="cat-stats">
+        <div class="stat"><span class="stat-num">4</span><span class="stat-label">Subtypes</span></div>
+        <div class="stat"><span class="stat-num">5</span><span class="stat-label">Presets</span></div>
+      </div>
+    </a>
+
+    <a class="category-card empty" href="presets/game/index.html">
+      <div class="cat-arrow">↗</div>
+      <div class="cat-icon">G</div>
+      <div class="cat-name">Game</div>
+      <div class="cat-desc">게임 (2D/3D · RPG · 액션 · 카드 · 퍼즐 · 시뮬레이션)</div>
+      <div class="cat-stats">
+        <div class="stat"><span class="stat-num">5</span><span class="stat-label">Subtypes</span></div>
+        <div class="stat"><span class="stat-num">0</span><span class="stat-label">Presets</span></div>
+      </div>
+    </a>
+
+    <a class="category-card empty" href="presets/cli/index.html">
+      <div class="cat-arrow">↗</div>
+      <div class="cat-icon">C</div>
+      <div class="cat-name">CLI</div>
+      <div class="cat-desc">커맨드라인 도구 · 터미널 유틸리티 · 개발자 도구</div>
+      <div class="cat-stats">
+        <div class="stat"><span class="stat-num">1</span><span class="stat-label">Subtypes</span></div>
+        <div class="stat"><span class="stat-num">0</span><span class="stat-label">Presets</span></div>
+      </div>
+    </a>
+
+    <a class="category-card empty" href="presets/data-pipeline/index.html">
+      <div class="cat-arrow">↗</div>
+      <div class="cat-icon">D</div>
+      <div class="cat-name">Data Pipeline</div>
+      <div class="cat-desc">ETL · 배치 · 큐 · 백엔드 API (스키마·네이밍 중심)</div>
+      <div class="cat-stats">
+        <div class="stat"><span class="stat-num">1</span><span class="stat-label">Subtypes</span></div>
+        <div class="stat"><span class="stat-num">0</span><span class="stat-label">Presets</span></div>
+      </div>
+    </a>
+
+  </div>
+
+  <footer>
+    Auto-indexed · /design preview [path] · prdtrd Step 2에서 선택
+  </footer>
+
+</div>
+</body>
+</html>

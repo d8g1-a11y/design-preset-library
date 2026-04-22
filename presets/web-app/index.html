@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Web App Presets · Deep8Global Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --canvas:     #14110F;
+    --card-a:     rgba(36,32,28,0.65);
+    --card-b:     rgba(20,17,15,0.65);
+    --border:     rgba(240,235,229,0.08);
+    --border-hi:  rgba(240,235,229,0.22);
+    --ink:        #F0EBE5;
+    --ink-2:      #C1B6AC;
+    --ink-3:      #8A7F75;
+    --ink-4:      #5A5149;
+    --wine:       #8B1A2F;
+    --cream:      #F5F5F0;
+    --accent-warm:#D4B09A;
+  }
+
+  html, body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 70% 50% at 15% 0%, rgba(139,26,47,0.08) 0%, transparent 55%),
+      var(--canvas);
+    color: var(--ink);
+    font-family: Inter, 'Noto Sans KR', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 48px; }
+
+  .crumbs {
+    font-size: 12px;
+    color: var(--ink-3);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .crumbs a { color: var(--ink-2); text-decoration: none; transition: color 0.2s; }
+  .crumbs a:hover { color: var(--cream); }
+  .crumbs .sep { margin: 0 8px; color: var(--ink-4); }
+
+  h1 {
+    font-family: Fraunces, serif;
+    font-size: 42px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  h1::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 30px;
+    background: var(--wine);
+    border-radius: 2px;
+    transform: translateY(3px);
+  }
+  .subtitle { color: var(--ink-3); font-size: 14px; margin-bottom: 48px; letter-spacing: 0.01em; }
+
+  .subtype-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .subtype-card {
+    background: linear-gradient(180deg, var(--card-a), var(--card-b));
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .subtype-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-hi), transparent);
+  }
+  .subtype-card:hover {
+    border-color: var(--border-hi);
+    transform: translateY(-2px);
+    box-shadow:
+      0 6px 24px rgba(0,0,0,0.4),
+      0 0 0 1px rgba(139,26,47,0.15);
+  }
+  .subtype-card.empty { opacity: 0.45; }
+  .subtype-card.empty:hover { transform: none; box-shadow: none; }
+
+  .sub-name {
+    font-family: Fraunces, serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .sub-desc {
+    color: var(--ink-3);
+    font-size: 12px;
+    line-height: 1.5;
+    min-height: 36px;
+    margin-bottom: 16px;
+  }
+  .sub-count {
+    font-family: Fraunces, serif;
+    font-size: 22px;
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+  .sub-count small {
+    color: var(--ink-4);
+    font-family: Inter, sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-left: 6px;
+  }
+  .sub-arrow {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    color: var(--ink-4);
+    transition: all 0.3s;
+  }
+  .subtype-card:hover .sub-arrow {
+    color: var(--wine);
+    transform: translate(3px, -3px);
+  }
+
+  @media (max-width: 720px) {
+    .container { padding: 32px 20px; }
+    h1 { font-size: 30px; }
+    h1::before { height: 22px; }
+    .subtitle { font-size: 13px; margin-bottom: 32px; }
+    .subtype-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .subtype-card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="crumbs">
+    <a href="../../index.html">Design Presets</a>
+    <span class="sep">/</span>
+    <span>Web App</span>
+  </div>
+  <h1>Web App Subtypes</h1>
+  <p class="subtitle">웹·앱 GUI 애플리케이션 카테고리 · 4 subtypes</p>
+
+  <div class="subtype-grid">
+    <a class="subtype-card" href="dashboard/index.html">
+      <div class="sub-arrow">↗</div>
+      <div class="sub-name">Dashboard</div>
+      <div class="sub-desc">데이터·컨트롤 중심 패널. 관리 도구·분석 툴에 적합.</div>
+      <div class="sub-count">4<small>Presets</small></div>
+    </a>
+    <div class="subtype-card empty">
+      <div class="sub-name">Landing</div>
+      <div class="sub-desc">마케팅·제품 소개 랜딩 페이지. 히어로 중심 구조.</div>
+      <div class="sub-count">0<small>Presets</small></div>
+    </div>
+    <div class="subtype-card empty">
+      <div class="sub-name">SaaS</div>
+      <div class="sub-desc">다중 사용자 제품 UI. 사이드바+메인 콘텐츠 패턴.</div>
+      <div class="sub-count">0<small>Presets</small></div>
+    </div>
+    <div class="subtype-card empty">
+      <div class="sub-name">Mobile-first</div>
+      <div class="sub-desc">모바일 우선 설계. 터치 제스처·하단 탭 중심.</div>
+      <div class="sub-count">0<small>Presets</small></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

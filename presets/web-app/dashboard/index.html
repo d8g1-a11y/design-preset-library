@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Design Presets · Web-App / Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+  /* ─────── Reset & viewport lock (fixes back-nav margin bug) ─────── */
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    overflow: hidden;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: Inter, 'Noto Sans KR', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { display: flex; flex-direction: column; }
+
+  /* ─────── Editorial Wine palette (warm charcoal + wine accent) ─────── */
+  :root {
+    --canvas:     #14110F;   /* body — warm near-black */
+    --surface:    #1C1815;   /* header bg */
+    --cell:       #181411;   /* cell canvas (between letterbox and header) */
+    --cell-head:  #24201C;   /* cell header — distinct from letterbox */
+    --letterbox:  #0C0A08;   /* darkest — around scaled preview */
+    --border:     #2E2925;
+    --border-hi:  #3D332E;
+    --ink:        #F0EBE5;   /* primary cream */
+    --ink-2:      #C1B6AC;   /* secondary */
+    --ink-3:      #8A7F75;   /* muted */
+    --ink-4:      #5A5149;   /* hint */
+    --wine:       #8B1A2F;
+    --wine-soft:  rgba(139,26,47,0.12);
+    --wine-glow:  rgba(139,26,47,0.28);
+    --cream:      #F5F5F0;
+  }
+
+  /* ─────── Header ─────── */
+  header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    background:
+      linear-gradient(180deg, var(--surface) 0%, #17130F 100%),
+      radial-gradient(ellipse 60% 100% at 0% 50%, var(--wine-soft), transparent 60%);
+    background-blend-mode: screen;
+    min-height: 56px;
+  }
+  .hd-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .crumbs {
+    font-size: 10px;
+    color: var(--ink-3);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .crumbs a { color: var(--ink-2); text-decoration: none; }
+  .crumbs a:hover { color: var(--ink); }
+  .crumbs .sep { margin: 0 6px; color: var(--ink-4); }
+  h1 {
+    font-family: Fraunces, serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h1::before {
+    content: '';
+    width: 3px;
+    height: 14px;
+    background: var(--wine);
+    border-radius: 2px;
+    display: inline-block;
+  }
+  h1 small {
+    font-family: Inter, sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0;
+  }
+
+  /* ─────── Search input ─────── */
+  .search {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .search input {
+    width: 200px;
+    padding: 7px 28px 7px 30px;
+    min-height: 34px;
+    background: var(--cell);
+    border: 1px solid var(--border-hi);
+    color: var(--ink);
+    font: 500 12px Inter, sans-serif;
+    border-radius: 6px;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.04) inset,
+      0 1px 2px rgba(0,0,0,0.4);
+  }
+  .search input::placeholder { color: var(--ink-4); }
+  .search input:focus {
+    outline: none;
+    border-color: var(--wine);
+    background: #1a1613;
+    box-shadow:
+      0 0 0 3px rgba(139,26,47,0.15),
+      0 1px 0 rgba(255,255,255,0.04) inset;
+  }
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    pointer-events: none;
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+  .search-clear {
+    position: absolute;
+    right: 5px;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--ink-3);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+  }
+  .search-clear.visible { display: inline-flex; }
+  .search-clear:hover {
+    color: var(--cream);
+    background: var(--border-hi);
+  }
+
+  /* ─────── Controls (individual raised buttons) ─────── */
+  .controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+  .seg {
+    display: inline-flex;
+    gap: 4px;
+    padding: 2px 6px;
+    border-left: 1px solid var(--border);
+  }
+  .seg:first-of-type { border-left: none; padding-left: 0; }
+  .seg button {
+    padding: 7px 13px;
+    min-height: 34px;
+    background: linear-gradient(180deg, #2A2420, #1F1B18);
+    border: 1px solid var(--border-hi);
+    color: var(--ink-2);
+    font: 500 12px Inter, sans-serif;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.15s;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.04) inset,
+      0 1px 2px rgba(0,0,0,0.4);
+  }
+  .seg button:hover {
+    background: linear-gradient(180deg, #332A25, #28211D);
+    border-color: #5A4540;
+    color: var(--cream);
+    transform: translateY(-1px);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.05) inset,
+      0 2px 6px rgba(0,0,0,0.5);
+  }
+  .seg button:active {
+    transform: translateY(0);
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.4) inset;
+  }
+  .seg button.active {
+    background: linear-gradient(180deg, #9A1F35, #6E1224);
+    color: var(--cream);
+    border-color: #B02640;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.15) inset,
+      0 2px 6px rgba(139,26,47,0.35),
+      0 0 0 1px rgba(139,26,47,0.3);
+  }
+  /* ─────── Main area ─────── */
+  main {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* ─────── Grid View ─────── */
+  .grid-view {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    padding: 1px;
+  }
+  .grid-view.hidden { display: none; }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 40px 20px;
+    background: var(--cell);
+    color: var(--ink-3);
+    text-align: center;
+  }
+  .empty-title {
+    font-family: Fraunces, serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink-2);
+    letter-spacing: -0.01em;
+  }
+  .empty-hint {
+    font-size: 12px;
+    color: var(--ink-4);
+  }
+  .empty-hint strong { color: var(--wine); font-weight: 500; }
+
+  .preset-cell {
+    background: var(--cell);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+    min-width: 0;
+    position: relative;
+  }
+  .preset-cell-header {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    border-left: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--cell-head);
+    flex-shrink: 0;
+    min-height: 40px;
+  }
+  .preset-cell.is-default .preset-cell-header {
+    border-left-color: var(--wine);
+  }
+  .preset-badge {
+    font-family: Fraunces, serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    color: var(--ink-3);
+    padding: 3px 7px;
+    border: 1px solid var(--border-hi);
+    border-radius: 3px;
+    flex-shrink: 0;
+    background: #1A1613;
+  }
+  .preset-badge.default {
+    background: linear-gradient(135deg, #D4B09A, #B8998B);
+    color: #2A1418;
+    border-color: transparent;
+    letter-spacing: 0.2em;
+  }
+  .preset-meta { flex: 1; min-width: 0; }
+  .preset-name {
+    font-family: Fraunces, serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .preset-story {
+    font-size: 10px;
+    color: var(--ink-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .preset-swatches {
+    display: flex;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .swatch {
+    width: 13px;
+    height: 13px;
+    border-radius: 2px;
+    border: 1px solid rgba(245,245,240,0.18);
+  }
+  .preset-open {
+    color: var(--ink-2);
+    font-size: 10px;
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    padding: 5px 9px;
+    border: 1px solid var(--border-hi);
+    border-radius: 4px;
+    transition: all 0.15s;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: #1A1613;
+  }
+  .preset-open:hover {
+    color: var(--cream);
+    border-color: var(--wine);
+    background: var(--wine-soft);
+  }
+
+  /* ─────── Preview Stage (letterbox distinct from cell header) ─────── */
+  .preset-stage {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(139,26,47,0.04), transparent 70%),
+      repeating-linear-gradient(45deg, #0D0A08 0 8px, #100D0A 8px 16px);
+    background-color: var(--letterbox);
+  }
+  .preset-stage.fit .preset-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: none;
+    background: #fff;
+    transform-origin: top left;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.6);
+  }
+  .preset-stage.actual .preset-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: #fff;
+  }
+
+  .scale-hint {
+    position: absolute;
+    bottom: 6px;
+    right: 8px;
+    font-size: 9px;
+    color: var(--ink-2);
+    background: rgba(10,8,6,0.75);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+    pointer-events: none;
+    z-index: 3;
+    font-variant-numeric: tabular-nums;
+    backdrop-filter: blur(4px);
+  }
+
+  /* ─────── Tab View ─────── */
+  .tab-view {
+    display: none;
+    flex: 1;
+    min-height: 0;
+  }
+  .tab-view.active { display: flex; flex-direction: column; }
+  .tabs-bar {
+    display: none;
+    gap: 2px;
+    padding: 0 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    overflow-x: auto;
+  }
+  .tabs-bar.active { display: flex; }
+  .tab-btn {
+    padding: 10px 14px;
+    background: transparent;
+    border: none;
+    color: var(--ink-3);
+    font: 500 12px Inter, sans-serif;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active {
+    color: var(--cream);
+    border-bottom-color: var(--wine);
+  }
+  .tab-btn .badge-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .tab-frame-wrap {
+    flex: 1;
+    min-height: 0;
+  }
+  .tab-frame-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: #fff;
+    display: block;
+  }
+
+  /* ─────── Bottom bar (quick-open + pager) ─────── */
+  .bottom-bar {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ─────── Quick-open chips ─────── */
+  .quick-open {
+    display: flex;
+    gap: 6px;
+    padding: 8px 20px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-hi) transparent;
+  }
+  .quick-open::-webkit-scrollbar { height: 6px; }
+  .quick-open::-webkit-scrollbar-thumb {
+    background: var(--border-hi);
+    border-radius: 3px;
+  }
+  .quick-open-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 11px;
+    background: linear-gradient(180deg, #2A2420, #1F1B18);
+    border: 1px solid var(--border-hi);
+    color: var(--ink-2);
+    font: 500 12px Inter, sans-serif;
+    cursor: pointer;
+    border-radius: 6px;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.15s;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.04) inset,
+      0 1px 2px rgba(0,0,0,0.4);
+  }
+  .quick-open-chip:hover {
+    border-color: var(--wine);
+    color: var(--cream);
+    background: linear-gradient(180deg, #332A25, #28211D);
+    transform: translateY(-1px);
+  }
+  .quick-open-chip .qo-num {
+    font-family: Fraunces, serif;
+    font-weight: 600;
+    font-size: 10px;
+    color: var(--ink-3);
+    letter-spacing: 0.05em;
+    min-width: 10px;
+    text-align: center;
+  }
+  .quick-open-chip .qo-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgba(245,245,240,0.12);
+  }
+  .quick-open-chip .qo-arrow {
+    color: var(--ink-4);
+    font-size: 10px;
+    margin-left: 2px;
+  }
+  .quick-open-chip:hover .qo-arrow { color: var(--cream); }
+  .quick-open-chip:hover .qo-num { color: var(--ink); }
+  .quick-open-chip.is-default {
+    border-color: rgba(139,26,47,0.5);
+    background: linear-gradient(180deg, #2E2220, #231A18);
+  }
+  .quick-open-chip.is-default .qo-num { color: var(--wine); }
+  .quick-open-chip.is-default .qo-star {
+    color: #D4B09A;
+    font-size: 11px;
+  }
+
+  /* ─────── Pager ─────── */
+  .pager {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 10px 20px;
+    border-top: 1px solid var(--border);
+  }
+  .pager button {
+    min-width: 80px;
+    height: 34px;
+    padding: 0 14px;
+    background: linear-gradient(180deg, #2A2420, #1F1B18);
+    border: 1px solid var(--border-hi);
+    color: var(--ink-2);
+    font: 500 12px Inter, sans-serif;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 6px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.04) inset,
+      0 1px 2px rgba(0,0,0,0.4);
+  }
+  .pager button:hover:not(:disabled) {
+    color: var(--cream);
+    border-color: var(--wine);
+    background: linear-gradient(180deg, #332A25, #28211D);
+    transform: translateY(-1px);
+  }
+  .pager button:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  .pager button:disabled { opacity: 0.35; cursor: not-allowed; }
+  .pg-dots {
+    display: inline-flex;
+    gap: 10px;
+    padding: 0 8px;
+    align-items: center;
+  }
+  .pager button.pg-dot {
+    width: 9px;
+    height: 9px;
+    min-width: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--border-hi);
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+    box-shadow: none;
+  }
+  .pager button.pg-dot:hover { background: var(--ink-3); transform: none; }
+  .pager button.pg-dot.active {
+    background: var(--wine);
+    transform: scale(1.5);
+    box-shadow: 0 0 0 3px rgba(139,26,47,0.18);
+  }
+  .pg-info {
+    font: 500 12px Inter, sans-serif;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.05em;
+    min-width: 50px;
+    text-align: center;
+  }
+
+  /* ─────── Responsive (page itself, not device simulation) ─────── */
+  @media (max-width: 960px) {
+    header { padding: 10px 14px; gap: 10px; }
+    h1 { font-size: 17px; }
+    h1 small { font-size: 10px; }
+    .search input { width: 140px; }
+    .seg button { padding: 6px 10px; font-size: 11px; }
+  }
+  @media (max-width: 720px) {
+    header {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 10px 14px;
+      gap: 10px;
+    }
+    .search { width: 100%; }
+    .search input { width: 100%; }
+    .controls {
+      margin-left: 0;
+      justify-content: flex-start;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .controls::-webkit-scrollbar { display: none; }
+    .grid-view {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(4, minmax(220px, 1fr));
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .preset-cell-header { min-height: 44px; padding: 8px 12px; }
+    .preset-name { font-size: 13px; }
+    .preset-story { display: none; }
+    .tabs-bar { padding: 0 10px; }
+    .tab-btn { padding: 10px 10px; font-size: 11px; }
+    /* Device toggle hidden on narrow viewport (not meaningful) */
+    .seg.device-toggle { display: none; }
+    .pager {
+      bottom: 10px;
+      padding: 5px 6px;
+    }
+    .pager button { width: 36px; height: 36px; }
+  }
+  @media (max-width: 480px) {
+    header { padding: 8px 12px; }
+    h1 { font-size: 15px; }
+    .crumbs { font-size: 9px; }
+    .grid-view {
+      grid-template-rows: repeat(4, minmax(200px, 240px));
+    }
+    .seg button { padding: 7px 10px; font-size: 11px; min-height: 34px; }
+    .preset-swatches .swatch { width: 11px; height: 11px; }
+    .preset-open { padding: 4px 7px; font-size: 9px; }
+  }
+
+  /* Prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd-title">
+    <div class="crumbs">
+      <a href="../../../index.html">Design Presets</a>
+      <span class="sep">/</span>
+      <a href="../index.html">Web App</a>
+      <span class="sep">/</span>
+      <span>Dashboard</span>
+    </div>
+    <h1>Dashboard Presets <small id="preset-count"></small></h1>
+  </div>
+
+  <div class="search" role="search">
+    <span class="search-icon" aria-hidden="true">🔍</span>
+    <input type="search" id="search-input" placeholder="이름·스토리 검색…" aria-label="프리셋 검색" autocomplete="off" spellcheck="false">
+    <button type="button" class="search-clear" id="search-clear" aria-label="검색 초기화" title="검색 초기화">✕</button>
+  </div>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="레이아웃">
+      <button id="btn-grid" class="active" title="G — 비교 보기">⊞ Grid</button>
+      <button id="btn-tab" title="T — 전체화면 전환">▭ Tab</button>
+    </div>
+    <div class="seg" role="group" aria-label="스케일 모드">
+      <button id="btn-fit" class="active" title="F — 셀에 맞춰 축소">Fit</button>
+      <button id="btn-actual" title="F — 원본 크기로 스크롤">Actual</button>
+    </div>
+    <div class="seg device-toggle" role="group" aria-label="디바이스 시뮬레이션">
+      <button id="btn-desktop" class="active" title="단축키 D · 1440×900 가상 뷰포트">🖥 Desktop</button>
+      <button id="btn-mobile" title="단축키 M · 390×844 가상 뷰포트">📱 Mobile</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<div class="grid-view" id="grid-view"></div>
+
+<div class="tabs-bar" id="tabs-bar"></div>
+<div class="tab-view" id="tab-view">
+  <div class="tab-frame-wrap">
+    <iframe id="tab-frame" src="editorial-wine/preview.html" title="Full Preview"></iframe>
+  </div>
+</div>
+
+</main>
+
+<footer class="bottom-bar">
+  <nav class="quick-open" id="quick-open" aria-label="프리셋 바로 열기"></nav>
+  <nav class="pager" id="pager" role="navigation" aria-label="프리셋 페이지">
+    <button id="pg-prev" aria-label="이전 페이지">‹ 이전</button>
+    <div class="pg-dots" id="pg-dots"></div>
+    <button id="pg-next" aria-label="다음 페이지">다음 ›</button>
+    <span class="pg-info" id="pg-info">1 / 1</span>
+  </nav>
+</footer>
+
+<script>
+  // ── Preset registry (add more here — pager appears automatically when > PER_PAGE)
+  const PRESETS = [
+    { id: 'editorial-wine', name: 'Editorial Wine', badge: 'DEFAULT', isDefault: true,
+      story: 'Vol. 08 · The Infinite · 매달 한 권의 매거진처럼 큐레이팅',
+      swatches: ['#8B1A2F', '#F5F5F0', '#1E1E1E', '#7A7A75'],
+      swatchLabel: 'Wine · Off-white · Charcoal · Gray',
+      dotColor: '#8B1A2F' },
+    { id: 'museum-cream', name: 'Museum Cream', badge: 'A',
+      story: 'Infinite Curation · 깊이에서 건져 올린 것을, 무한한 세계로',
+      swatches: ['#7B1E3A', '#F7F3EC', '#1A1A1A', '#8B7355'],
+      swatchLabel: 'Burgundy · Cream · Charcoal · Beige',
+      dotColor: '#7B1E3A' },
+    { id: 'forest-bronze', name: 'Forest Bronze', badge: 'B',
+      story: 'Rooted Deep · 뿌리가 깊을수록 더 넓은 하늘로 뻗어 나간다',
+      swatches: ['#B08A5C', '#0E1F1A', '#4A7C59', '#E8DFC8'],
+      swatchLabel: 'Bronze · Forest · Sage · Cream',
+      dotColor: '#B08A5C' },
+    { id: 'deep8global', name: 'Editorial Abyss', badge: 'D',
+      story: '심해의 발광 · 플래티넘·로즈골드·틸 3메탈 레이어',
+      swatches: ['#8B95A3', '#B68973', '#0A1624', '#F5F5F0'],
+      swatchLabel: 'Platinum · Rose · Midnight · Pearl',
+      dotColor: 'linear-gradient(135deg, #8B95A3, #B68973)' },
+  ];
+  const PER_PAGE = 4;
+  const VIRTUAL = {
+    desktop: { w: 1440, h: 900 },
+    mobile:  { w: 390,  h: 844 }
+  };
+
+  // ── State (filter is session-only, not persisted)
+  const state = {
+    layout: localStorage.getItem('dp-layout') || 'grid',
+    scale:  localStorage.getItem('dp-scale')  || 'fit',
+    device: localStorage.getItem('dp-device') || 'desktop',
+    page:   parseInt(localStorage.getItem('dp-page') || '0', 10),
+    filter: '',
+  };
+
+  // ── Filter helpers
+  function getFilteredPresets() {
+    const q = state.filter.trim().toLowerCase();
+    if (!q) return PRESETS;
+    return PRESETS.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      (p.story || '').toLowerCase().includes(q) ||
+      (p.badge || '').toLowerCase().includes(q) ||
+      (p.swatchLabel || '').toLowerCase().includes(q)
+    );
+  }
+  function getPageCount() {
+    const n = getFilteredPresets().length;
+    return n === 0 ? 0 : Math.ceil(n / PER_PAGE);
+  }
+
+  // ── Elements
+  const $ = (id) => document.getElementById(id);
+  const gridView = $('grid-view');
+  const tabView = $('tab-view');
+  const tabsBar = $('tabs-bar');
+  const tabFrame = $('tab-frame');
+  const pager = $('pager');
+  const pgDots = $('pg-dots');
+  const pgInfo = $('pg-info');
+  const pgPrev = $('pg-prev');
+  const pgNext = $('pg-next');
+  const searchInput = $('search-input');
+  const searchClear = $('search-clear');
+  const presetCount = $('preset-count');
+
+  // Clamp persisted page to current page count
+  if (state.page >= Math.max(1, getPageCount())) state.page = 0;
+
+  // ── Render: grid cells for current page
+  function renderGrid() {
+    const filtered = getFilteredPresets();
+    if (filtered.length === 0) {
+      gridView.innerHTML = '';
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      const title = document.createElement('div');
+      title.className = 'empty-title';
+      title.textContent = '검색 결과가 없습니다';
+      const hint = document.createElement('div');
+      hint.className = 'empty-hint';
+      const strong = document.createElement('strong');
+      strong.textContent = `"${state.filter}"`;
+      hint.append(strong, document.createTextNode('과(와) 일치하는 프리셋이 없어요'));
+      empty.append(title, hint);
+      gridView.appendChild(empty);
+      return;
+    }
+    const start = state.page * PER_PAGE;
+    const items = filtered.slice(start, start + PER_PAGE);
+    gridView.innerHTML = items.map(p => `
+      <div class="preset-cell ${p.isDefault ? 'is-default' : ''}">
+        <div class="preset-cell-header">
+          <span class="preset-badge ${p.isDefault ? 'default' : ''}">${p.badge}</span>
+          <div class="preset-meta">
+            <div class="preset-name">${p.name}</div>
+            <div class="preset-story">${p.story}</div>
+          </div>
+          <div class="preset-swatches" title="${p.swatchLabel}">
+            ${p.swatches.map(c => `<div class="swatch" style="background:${c}"></div>`).join('')}
+          </div>
+          <a class="preset-open" href="${p.id}/preview.html" target="_blank">OPEN ↗</a>
+        </div>
+        <div class="preset-stage fit device-desktop" data-preset="${p.id}">
+          <iframe class="preset-frame" src="${p.id}/preview.html" loading="lazy" title="${p.name} Preview"></iframe>
+          <div class="scale-hint"></div>
+        </div>
+      </div>
+    `).join('');
+    // Wire resize observers + iframe load → rescale
+    gridView.querySelectorAll('.preset-stage').forEach(s => {
+      ro.observe(s);
+      const f = s.querySelector('.preset-frame');
+      f.addEventListener('load', () => scaleStage(s));
+    });
+    applyScale();
+    applyDevice();
+  }
+
+  // ── Render: tab buttons
+  function renderTabs() {
+    tabsBar.innerHTML = PRESETS.map((p, i) => `
+      <button class="tab-btn ${i === 0 ? 'active' : ''}" data-target="${p.id}">
+        <span class="badge-dot" style="background:${p.dotColor}"></span>
+        ${p.isDefault ? '⭐ ' : p.badge + ' · '}${p.name}
+      </button>
+    `).join('');
+    tabsBar.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabFrame.src = btn.dataset.target + '/preview.html';
+        tabsBar.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+  }
+
+  // ── Render: quick-open chips (numbers match keyboard 1-9 on filtered list)
+  function renderQuickOpen() {
+    const qo = $('quick-open');
+    const filtered = getFilteredPresets();
+    if (filtered.length === 0) {
+      qo.innerHTML = '';
+      return;
+    }
+    qo.innerHTML = filtered.map((p, i) => `
+      <a class="quick-open-chip ${p.isDefault ? 'is-default' : ''}"
+         href="${p.id}/preview.html"
+         target="_blank"
+         rel="noopener"
+         title="${p.name} · 새 탭에서 열기${i < 9 ? ` (단축키 ${i + 1})` : ''}">
+        <span class="qo-num">${i + 1}</span>
+        <span class="qo-dot" style="background:${p.dotColor}"></span>
+        <span class="qo-name">${p.name}</span>
+        ${p.isDefault ? '<span class="qo-star">⭐</span>' : ''}
+        <span class="qo-arrow">↗</span>
+      </a>
+    `).join('');
+  }
+
+  // ── Render: pager (always visible; disabled at boundaries / empty)
+  function renderPager() {
+    const count = getPageCount();
+    const displayCount = Math.max(1, count);
+    pgDots.innerHTML = '';
+    for (let i = 0; i < displayCount; i++) {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'pg-dot' + (i === state.page ? ' active' : '');
+      d.setAttribute('aria-label', `페이지 ${i + 1}`);
+      if (count === 0) d.disabled = true;
+      d.addEventListener('click', () => goToPage(i));
+      pgDots.appendChild(d);
+    }
+    if (count === 0) {
+      pgInfo.textContent = '0 / 0';
+      pgPrev.disabled = true;
+      pgNext.disabled = true;
+    } else {
+      pgInfo.textContent = `${state.page + 1} / ${count}`;
+      pgPrev.disabled = state.page === 0;
+      pgNext.disabled = state.page >= count - 1;
+    }
+  }
+
+  function goToPage(i) {
+    const count = getPageCount();
+    if (count === 0) return;
+    state.page = Math.max(0, Math.min(count - 1, i));
+    localStorage.setItem('dp-page', state.page);
+    renderGrid();
+    renderPager();
+  }
+  pgPrev.addEventListener('click', () => goToPage(state.page - 1));
+  pgNext.addEventListener('click', () => goToPage(state.page + 1));
+
+  // ── Preset count display (reflects filter state)
+  function updatePresetCount() {
+    const filtered = getFilteredPresets();
+    if (state.filter) {
+      presetCount.textContent = `· ${filtered.length} / ${PRESETS.length} presets · "${state.filter}"`;
+    } else {
+      presetCount.textContent = `· ${PRESETS.length} presets · 전체를 한눈에`;
+    }
+  }
+
+  // ── Search wiring
+  function applyFilter() {
+    state.page = 0;
+    localStorage.setItem('dp-page', 0);
+    searchClear.classList.toggle('visible', state.filter.length > 0);
+    updatePresetCount();
+    renderGrid();
+    renderQuickOpen();
+    renderPager();
+  }
+  searchInput.addEventListener('input', (e) => {
+    state.filter = e.target.value;
+    applyFilter();
+  });
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      searchInput.value = '';
+      state.filter = '';
+      applyFilter();
+      searchInput.blur();
+    }
+  });
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    state.filter = '';
+    applyFilter();
+    searchInput.focus();
+  });
+
+  // ── Layout (grid / tab)
+  function applyLayout() {
+    if (state.layout === 'grid') {
+      gridView.classList.remove('hidden');
+      tabView.classList.remove('active');
+      tabsBar.classList.remove('active');
+      $('btn-grid').classList.add('active');
+      $('btn-tab').classList.remove('active');
+      pager.style.display = '';
+    } else {
+      gridView.classList.add('hidden');
+      tabView.classList.add('active');
+      tabsBar.classList.add('active');
+      $('btn-grid').classList.remove('active');
+      $('btn-tab').classList.add('active');
+      pager.style.display = 'none';
+    }
+    localStorage.setItem('dp-layout', state.layout);
+    requestAnimationFrame(scaleAll);
+  }
+
+  // ── Scale mode (fit / actual)
+  function applyScale() {
+    document.querySelectorAll('.preset-stage').forEach(stage => {
+      stage.classList.toggle('fit', state.scale === 'fit');
+      stage.classList.toggle('actual', state.scale === 'actual');
+    });
+    $('btn-fit').classList.toggle('active', state.scale === 'fit');
+    $('btn-actual').classList.toggle('active', state.scale === 'actual');
+    localStorage.setItem('dp-scale', state.scale);
+    requestAnimationFrame(scaleAll);
+  }
+
+  // ── Device simulation (desktop / mobile) — for iframe content, not page
+  function applyDevice() {
+    document.querySelectorAll('.preset-stage').forEach(stage => {
+      stage.classList.toggle('device-desktop', state.device === 'desktop');
+      stage.classList.toggle('device-mobile', state.device === 'mobile');
+    });
+    $('btn-desktop').classList.toggle('active', state.device === 'desktop');
+    $('btn-mobile').classList.toggle('active', state.device === 'mobile');
+    localStorage.setItem('dp-device', state.device);
+    requestAnimationFrame(scaleAll);
+  }
+
+  // ── Scale computation
+  //   desktop: width-fill (no horizontal letterbox, crop bottom if overflow)
+  //   mobile:  contain (phone frame centered in cell)
+  function scaleStage(stage) {
+    const frame = stage.querySelector('.preset-frame');
+    const hint = stage.querySelector('.scale-hint');
+    if (!frame) return;
+
+    if (state.scale === 'actual') {
+      frame.removeAttribute('style');
+      if (hint) hint.textContent = '100%';
+      return;
+    }
+
+    const { w: vw, h: vh } = VIRTUAL[state.device];
+    const cw = stage.clientWidth;
+    const ch = stage.clientHeight;
+    if (cw === 0 || ch === 0) return;
+
+    let scale, offsetX, offsetY;
+    if (state.device === 'mobile') {
+      // Contain — phone-like appearance centered in cell
+      scale = Math.min(cw / vw, ch / vh) * 0.94;
+      offsetX = (cw - vw * scale) / 2;
+      offsetY = (ch - vh * scale) / 2;
+    } else {
+      // Width-fill — preview spans full cell width, top-aligned
+      scale = cw / vw;
+      offsetX = 0;
+      offsetY = 0;
+    }
+
+    frame.style.width = vw + 'px';
+    frame.style.height = vh + 'px';
+    frame.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+
+    if (hint) hint.textContent = `${vw}×${vh} · ${Math.round(scale * 100)}%`;
+  }
+
+  function scaleAll() {
+    document.querySelectorAll('.preset-stage').forEach(scaleStage);
+  }
+
+  // ── Event wiring
+  $('btn-grid').addEventListener('click', () => { state.layout = 'grid'; applyLayout(); });
+  $('btn-tab').addEventListener('click',  () => { state.layout = 'tab';  applyLayout(); });
+  $('btn-fit').addEventListener('click',    () => { state.scale = 'fit';    applyScale(); });
+  $('btn-actual').addEventListener('click', () => { state.scale = 'actual'; applyScale(); });
+  $('btn-desktop').addEventListener('click', () => { state.device = 'desktop'; applyDevice(); });
+  $('btn-mobile').addEventListener('click',  () => { state.device = 'mobile';  applyDevice(); });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (e.key === '/') { e.preventDefault(); searchInput.focus(); searchInput.select(); }
+    else if (k === 'g') { state.layout = 'grid'; applyLayout(); }
+    else if (k === 't') { state.layout = 'tab';  applyLayout(); }
+    else if (k === 'f') { state.scale = state.scale === 'fit' ? 'actual' : 'fit'; applyScale(); }
+    else if (k === 'd') { state.device = 'desktop'; applyDevice(); }
+    else if (k === 'm') { state.device = 'mobile';  applyDevice(); }
+    else if (e.key === 'ArrowLeft')  { goToPage(state.page - 1); }
+    else if (e.key === 'ArrowRight') { goToPage(state.page + 1); }
+    else if (/^[1-9]$/.test(k)) {
+      const idx = parseInt(k) - 1;
+      const filtered = getFilteredPresets();
+      if (filtered[idx]) window.open(filtered[idx].id + '/preview.html', '_blank');
+    }
+  });
+
+  // ── ResizeObserver (declared early for renderGrid to use)
+  const ro = new ResizeObserver(() => scaleAll());
+  window.addEventListener('resize', () => requestAnimationFrame(scaleAll));
+
+  // ── bfcache / back-forward restore: force rescale (fixes margin bug)
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      requestAnimationFrame(() => {
+        scaleAll();
+      });
+    }
+  });
+
+  // ── Auto device detection (only if user hasn't explicitly set)
+  if (!localStorage.getItem('dp-device') && window.innerWidth < 720) {
+    state.device = 'mobile';
+  }
+
+  // ── Init
+  updatePresetCount();
+  renderTabs();
+  renderGrid();
+  renderQuickOpen();
+  renderPager();
+  applyLayout();
+  applyScale();
+  applyDevice();
+  requestAnimationFrame(scaleAll);
+</script>
+
+</body>
+</html>

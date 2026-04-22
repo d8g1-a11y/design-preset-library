@@ -1,0 +1,56 @@
+{
+  "$version": 1,
+  "$description": "디자인 프리셋 카테고리 레지스트리. /PRDTRD Step 2 · uxd-writer · /design 커맨드가 이 파일을 참조.",
+  "categories": {
+    "web-app": {
+      "description": "웹/앱 GUI 애플리케이션 (SaaS·대시보드·랜딩·모바일 등)",
+      "subtypes": ["dashboard", "landing", "saas", "mobile-first"],
+      "form_files": [
+        { "name": "tokens.json",  "schema": "dtcg",     "required": true,  "role": "design-tokens" },
+        { "name": "voice.md",     "schema": "markdown", "required": true,  "role": "voice-tone" },
+        { "name": "refs.md",      "schema": "markdown", "required": true,  "role": "references" }
+      ],
+      "project_artifact_files": ["tokens.json", "screens.md", "copy.md"],
+      "detect_hints": ["웹", "앱", "대시보드", "랜딩", "UI", "버튼", "페이지", "폼", "모달", "반응형", "다크모드"]
+    },
+    "game": {
+      "description": "게임 (2D/3D, RPG/액션/카드/퍼즐 등)",
+      "subtypes": ["rpg", "action", "card", "puzzle", "simulation"],
+      "form_files": [
+        { "name": "art-direction.json", "schema": "dtcg-game", "required": true,  "role": "art-tokens" },
+        { "name": "narrative.md",       "schema": "markdown",  "required": true,  "role": "voice-narrative" },
+        { "name": "refs.md",            "schema": "markdown",  "required": true,  "role": "references" }
+      ],
+      "project_artifact_files": ["art-direction.json", "scenes.md", "narrative-copy.md"],
+      "detect_hints": ["게임", "캐릭터", "전투", "레벨", "씬", "HUD", "스토리", "NPC", "몬스터", "스킬", "퀘스트", "인벤토리"]
+    },
+    "cli": {
+      "description": "커맨드라인 도구 (개발자 CLI·터미널 유틸)",
+      "subtypes": ["default"],
+      "form_files": [
+        { "name": "output-style.json", "schema": "cli-style", "required": true, "role": "output-tokens" },
+        { "name": "voice.md",          "schema": "markdown",  "required": true, "role": "voice-tone" },
+        { "name": "refs.md",           "schema": "markdown",  "required": true, "role": "references" }
+      ],
+      "project_artifact_files": ["output-style.json", "commands.md", "error-codes.md"],
+      "detect_hints": ["CLI", "커맨드", "터미널", "플래그", "argv", "stdout", "헤드리스"]
+    },
+    "data-pipeline": {
+      "description": "데이터 파이프라인·백엔드 API (ETL·배치·큐)",
+      "subtypes": ["default"],
+      "form_files": [
+        { "name": "schema-style.json", "schema": "data-schema", "required": true, "role": "schema-tokens" },
+        { "name": "naming.md",         "schema": "markdown",    "required": true, "role": "naming-convention" },
+        { "name": "refs.md",           "schema": "markdown",    "required": true, "role": "references" }
+      ],
+      "project_artifact_files": ["schema-style.json", "table-design.md", "naming.md"],
+      "detect_hints": ["ETL", "파이프라인", "배치", "스키마", "테이블", "쿼리", "DB", "큐", "webhook", "cron"]
+    }
+  },
+  "_notes": {
+    "form_files": "~/.claude/design-preset/presets/{category}/{subtype}/{name}/ 에 저장되는 프리셋 파일들. 이건 재사용 가능한 톤앤매너 풀.",
+    "project_artifact_files": "{projectPath}/uxd/ 에 생성되는 프로젝트별 산출물. uxd-writer가 Step 5에서 생성. 프리셋은 이들의 기반.",
+    "detect_hints": "카테고리 제안용 힌트. 최종 결정은 사용자가 Step 2에서 명시 선택. 자동 판정 안 함.",
+    "extend": "새 카테고리 추가 시 이 파일의 categories 객체에 엔트리 추가 + ~/.claude/skills/uxd-writer/references/{name}.md 파일 생성 + ~/.claude/design-preset/presets/{name}/{subtype}/default/ seed 생성. 스킬 추가 불필요."
+  }
+}

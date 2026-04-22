@@ -1,0 +1,40 @@
+{
+  "$schema": "data-schema/v1",
+  "$metadata": {
+    "preset": "data-pipeline/default/default",
+    "description": "PostgreSQL 기반 기본 스키마·API 컨벤션. Stripe 스타일 에러 응답.",
+    "locale": "ko-KR",
+    "db": "postgres",
+    "assumed": ["audit.createdAt", "audit.updatedAt"]
+  },
+  "naming": {
+    "table":  "snake_case_plural",
+    "column": "snake_case",
+    "index":  "idx_{table}_{column}",
+    "fk":     "fk_{table}_{referenced}",
+    "enum":   "UPPER_SNAKE",
+    "pk":     "id (uuid_v7)"
+  },
+  "defaults": {
+    "timestamp":   "timestamptz",
+    "soft_delete": { "field": "deleted_at", "type": "timestamptz NULL" },
+    "audit":       { "createdAt": true, "updatedAt": true, "createdBy": true, "updatedBy": false },
+    "encoding":    "UTF8"
+  },
+  "api": {
+    "response_envelope": {
+      "success": { "data": "..." },
+      "error":   { "error": { "code": "E{DOMAIN}_{REASON}", "message": "...", "details": "?" } }
+    },
+    "pagination":  { "style": "cursor", "defaults": { "limit": 20, "max": 100 } },
+    "error_codes": { "format": "E{DOMAIN}_{REASON}", "example": "EUSER_NOT_FOUND" },
+    "date_format": "ISO 8601 UTC",
+    "id_format":   "uuid_v7",
+    "rest":        { "base_path": "/v1", "verbs": ["GET","POST","PATCH","DELETE"] }
+  },
+  "log": {
+    "format": "json-line",
+    "level":  ["debug","info","warn","error","fatal"],
+    "fields": ["ts","level","msg","requestId","userId","durationMs"]
+  }
+}

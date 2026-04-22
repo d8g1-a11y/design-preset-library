@@ -1,0 +1,59 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$metadata": {
+    "preset": "game/rpg/default",
+    "description": "RPG 장르 기본 아트 디렉션. 다크 판타지 무드의 중립 팔레트.",
+    "locale": "ko-KR",
+    "artStyle": "2d-vector",
+    "renderTarget": "desktop",
+    "aspectRatio": "16:9",
+    "assumed": ["motion.shake.intensity", "audio-hints.bgm.combat"]
+  },
+  "primitive": {
+    "color": {
+      "palette": {
+        "primary":   { "$value": "#6B4FA5", "$type": "color" },
+        "secondary": { "$value": "#C9A961", "$type": "color" },
+        "accent":    { "$value": "#D4603C", "$type": "color" }
+      },
+      "element": {
+        "fire":   { "$value": "#E25822", "$type": "color" },
+        "water":  { "$value": "#3E78B2", "$type": "color" },
+        "earth":  { "$value": "#8B6F4E", "$type": "color" },
+        "shadow": { "$value": "#1A1625", "$type": "color" }
+      },
+      "ui": {
+        "hudBase":   { "$value": "#0F0D15", "$type": "color" },
+        "hudAccent": { "$value": "#C9A961", "$type": "color" },
+        "damage":    { "$value": "#FF3B30", "$type": "color" },
+        "crit":      { "$value": "#FFD60A", "$type": "color" },
+        "heal":      { "$value": "#32D74B", "$type": "color" }
+      }
+    },
+    "typography": {
+      "display":  { "$value": "'Cinzel', serif",         "$type": "fontFamily" },
+      "body":     { "$value": "'Pretendard', sans-serif", "$type": "fontFamily" },
+      "ui":       { "$value": "'Pretendard', sans-serif", "$type": "fontFamily" },
+      "dialogue": { "$value": "'Noto Serif KR', serif",  "$type": "fontFamily" }
+    }
+  },
+  "semantic": {
+    "mood":     { "primary": "dark-fantasy", "contrast": "high" },
+    "hud":      { "bg": "{primitive.color.ui.hudBase}", "accent": "{primitive.color.ui.hudAccent}" },
+    "combat":   { "damageText": "{primitive.color.ui.damage}", "critFlash": "{primitive.color.ui.crit}", "healText": "{primitive.color.ui.heal}" },
+    "dialogue": { "boxBg": "{primitive.color.element.shadow}", "speakerName": "{primitive.color.palette.secondary}" }
+  },
+  "motion": {
+    "shake":      { "light": { "$value": "amplitude=2px,duration=100ms",  "$type": "other" },
+                    "heavy": { "$value": "amplitude=6px,duration=250ms",  "$type": "other" } },
+    "transition": { "sceneFade": { "$value": "400ms", "$type": "duration" },
+                    "menuSlide": { "$value": "250ms", "$type": "duration" } },
+    "effect":     { "critFlash": { "$value": "120ms", "$type": "duration" },
+                    "levelUp":   { "$value": "800ms", "$type": "duration" } }
+  },
+  "audio-hints": {
+    "mood": "epic",
+    "bgm":  { "combat": "orchestral", "menu": "ambient-choir", "town": "folk-acoustic" },
+    "sfx":  { "hit": "meaty-impact", "crit": "glass-shatter", "levelUp": "choir-rise" }
+  }
+}

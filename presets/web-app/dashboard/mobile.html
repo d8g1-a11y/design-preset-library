@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#14110F">
+<title>Design Presets · Mobile</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: Inter, 'Noto Sans KR', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  :root {
+    --canvas:     #14110F;
+    --surface:    #1C1815;
+    --cell:       #181411;
+    --cell-head:  #24201C;
+    --border:     #2E2925;
+    --border-hi:  #3D332E;
+    --ink:        #F0EBE5;
+    --ink-2:      #C1B6AC;
+    --ink-3:      #8A7F75;
+    --ink-4:      #5A5149;
+    --wine:       #8B1A2F;
+    --wine-soft:  rgba(139,26,47,0.12);
+    --cream:      #F5F5F0;
+  }
+
+  body { padding-bottom: env(safe-area-inset-bottom, 0); }
+
+  /* ─────── Sticky header ─────── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 14px 16px 10px;
+    padding-top: calc(14px + env(safe-area-inset-top, 0));
+    background:
+      linear-gradient(180deg, var(--surface) 0%, #17130F 100%),
+      radial-gradient(ellipse 60% 100% at 0% 50%, var(--wine-soft), transparent 60%);
+    background-blend-mode: screen;
+    border-bottom: 1px solid var(--border);
+  }
+  .crumbs {
+    font-size: 10px;
+    color: var(--ink-3);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .crumbs a { color: var(--ink-2); text-decoration: none; }
+  .crumbs .sep { margin: 0 6px; color: var(--ink-4); }
+  h1 {
+    font-family: Fraunces, serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2px;
+  }
+  h1::before {
+    content: '';
+    width: 3px;
+    height: 14px;
+    background: var(--wine);
+    border-radius: 2px;
+  }
+  .sub {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-bottom: 12px;
+  }
+
+  /* ─────── Search ─────── */
+  .search {
+    position: relative;
+    display: block;
+  }
+  .search input {
+    width: 100%;
+    padding: 11px 36px 11px 36px;
+    background: var(--cell);
+    border: 1px solid var(--border-hi);
+    color: var(--ink);
+    font: 500 14px Inter, sans-serif;
+    border-radius: 10px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .search input::placeholder { color: var(--ink-4); }
+  .search input:focus {
+    outline: none;
+    border-color: var(--wine);
+    box-shadow: 0 0 0 3px rgba(139,26,47,0.18);
+  }
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-3);
+    font-size: 14px;
+    pointer-events: none;
+  }
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    background: none;
+    border: none;
+    color: var(--ink-3);
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 6px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.visible { display: inline-flex; }
+  .search-clear:active { background: var(--border-hi); color: var(--cream); }
+
+  /* ─────── List ─────── */
+  .list {
+    padding: 12px 16px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card {
+    background: var(--cell);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.1s, border-color 0.15s;
+  }
+  .card.is-default {
+    border-color: rgba(139,26,47,0.45);
+    box-shadow: 0 0 0 1px rgba(139,26,47,0.18);
+  }
+  .card:active { transform: scale(0.994); }
+
+  /* Full-width swatch stripe across top (visual signature) */
+  .card-swatches {
+    display: flex;
+    height: 42px;
+    position: relative;
+  }
+  .card-swatches > div { flex: 1; }
+  .card-default-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 3px 8px;
+    background: rgba(20,17,15,0.82);
+    backdrop-filter: blur(8px);
+    border-radius: 999px;
+    font: 600 9px Fraunces, serif;
+    letter-spacing: 0.2em;
+    color: #F5F5F0;
+    border: 1px solid rgba(245,245,240,0.25);
+  }
+
+  .card-body { padding: 14px 16px 12px; }
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .card-badge {
+    font: 600 10px Fraunces, serif;
+    letter-spacing: 0.25em;
+    color: var(--ink-3);
+    padding: 2px 7px;
+    border: 1px solid var(--border-hi);
+    border-radius: 4px;
+    background: var(--cell-head);
+    flex-shrink: 0;
+  }
+  .card-name {
+    font-family: Fraunces, serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    word-break: keep-all;
+  }
+  .card-story {
+    font-size: 12px;
+    color: var(--ink-3);
+    line-height: 1.55;
+    margin-bottom: 10px;
+    word-break: keep-all;
+  }
+  .card-palette-label {
+    font-size: 10px;
+    color: var(--ink-4);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .btn-open {
+    flex: 1;
+    min-height: 44px;
+    background: linear-gradient(180deg, #9A1F35, #6E1224);
+    border: 1px solid #B02640;
+    color: var(--cream);
+    font: 600 13px Inter, sans-serif;
+    letter-spacing: 0.03em;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.15) inset,
+      0 2px 6px rgba(139,26,47,0.3);
+  }
+  .btn-open:active {
+    transform: translateY(1px);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.1) inset,
+      0 1px 3px rgba(139,26,47,0.25);
+  }
+  .btn-open .arrow { font-size: 11px; }
+  .btn-secondary {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    background: var(--cell-head);
+    border: 1px solid var(--border-hi);
+    color: var(--ink-2);
+    font: 500 13px Inter, sans-serif;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-secondary:active { background: var(--border-hi); color: var(--cream); }
+
+  /* ─────── Empty state ─────── */
+  .empty {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--ink-3);
+  }
+  .empty-title {
+    font-family: Fraunces, serif;
+    font-size: 20px;
+    color: var(--ink-2);
+    margin-bottom: 6px;
+  }
+  .empty-hint { font-size: 12px; color: var(--ink-4); }
+  .empty-hint strong { color: var(--wine); font-weight: 500; }
+
+  /* ─────── Footer ─────── */
+  .footer-hint {
+    text-align: center;
+    padding: 20px 16px 30px;
+    font-size: 11px;
+    color: var(--ink-4);
+  }
+  .footer-hint a {
+    color: var(--ink-3);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-hi);
+    padding-bottom: 1px;
+  }
+
+  /* ─────── Toast ─────── */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0));
+    transform: translate(-50%, 20px);
+    background: var(--cell-head);
+    border: 1px solid var(--border-hi);
+    color: var(--ink);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font: 500 12px Inter, sans-serif;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease-out;
+    z-index: 20;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+  .toast.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="crumbs">
+    <a href="../../../index.html">Design Presets</a>
+    <span class="sep">/</span>
+    <a href="../index.html">Web App</a>
+    <span class="sep">/</span>
+    <span>Dashboard</span>
+  </div>
+  <h1>Dashboard Presets</h1>
+  <div class="sub" id="sub-count"></div>
+  <div class="search" role="search">
+    <span class="search-icon" aria-hidden="true">🔍</span>
+    <input type="search" id="search-input" placeholder="이름·스토리 검색…" aria-label="프리셋 검색" autocomplete="off" spellcheck="false">
+    <button type="button" class="search-clear" id="search-clear" aria-label="검색 초기화">✕</button>
+  </div>
+</header>
+
+<main class="list" id="list"></main>
+
+<div class="footer-hint">
+  모바일에선 iframe 미리보기를 생략했어요 · <a href="index.html">데스크탑 대시보드 열기</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const PRESETS = [
+    { id: 'editorial-wine', name: 'Editorial Wine', badge: 'DEFAULT', isDefault: true,
+      story: 'Vol. 08 · The Infinite · 매달 한 권의 매거진처럼 큐레이팅',
+      swatches: ['#8B1A2F', '#F5F5F0', '#1E1E1E', '#7A7A75'],
+      swatchLabel: 'Wine · Off-white · Charcoal · Gray' },
+    { id: 'museum-cream', name: 'Museum Cream', badge: 'A',
+      story: 'Infinite Curation · 깊이에서 건져 올린 것을, 무한한 세계로',
+      swatches: ['#7B1E3A', '#F7F3EC', '#1A1A1A', '#8B7355'],
+      swatchLabel: 'Burgundy · Cream · Charcoal · Beige' },
+    { id: 'forest-bronze', name: 'Forest Bronze', badge: 'B',
+      story: 'Rooted Deep · 뿌리가 깊을수록 더 넓은 하늘로 뻗어 나간다',
+      swatches: ['#B08A5C', '#0E1F1A', '#4A7C59', '#E8DFC8'],
+      swatchLabel: 'Bronze · Forest · Sage · Cream' },
+    { id: 'deep8global', name: 'Editorial Abyss', badge: 'D',
+      story: '심해의 발광 · 플래티넘·로즈골드·틸 3메탈 레이어',
+      swatches: ['#8B95A3', '#B68973', '#0A1624', '#F5F5F0'],
+      swatchLabel: 'Platinum · Rose · Midnight · Pearl' },
+  ];
+
+  const state = { filter: '' };
+
+  const $ = (id) => document.getElementById(id);
+  const list = $('list');
+  const subCount = $('sub-count');
+  const searchInput = $('search-input');
+  const searchClear = $('search-clear');
+  const toastEl = $('toast');
+
+  function getFiltered() {
+    const q = state.filter.trim().toLowerCase();
+    if (!q) return PRESETS;
+    return PRESETS.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      (p.story || '').toLowerCase().includes(q) ||
+      (p.badge || '').toLowerCase().includes(q) ||
+      (p.swatchLabel || '').toLowerCase().includes(q)
+    );
+  }
+
+  function updateCount() {
+    const f = getFiltered();
+    if (state.filter) {
+      subCount.textContent = `${f.length} / ${PRESETS.length} presets · "${state.filter}"`;
+    } else {
+      subCount.textContent = `${PRESETS.length} presets · 전체를 한눈에`;
+    }
+  }
+
+  function renderList() {
+    const filtered = getFiltered();
+    if (filtered.length === 0) {
+      list.innerHTML = '';
+      const empty = document.createElement('div');
+      empty.className = 'empty';
+      const title = document.createElement('div');
+      title.className = 'empty-title';
+      title.textContent = '검색 결과가 없습니다';
+      const hint = document.createElement('div');
+      hint.className = 'empty-hint';
+      const strong = document.createElement('strong');
+      strong.textContent = `"${state.filter}"`;
+      hint.append(strong, document.createTextNode('과(와) 일치하는 프리셋이 없어요'));
+      empty.append(title, hint);
+      list.appendChild(empty);
+      return;
+    }
+    list.innerHTML = filtered.map(p => `
+      <article class="card ${p.isDefault ? 'is-default' : ''}">
+        <div class="card-swatches" title="${p.swatchLabel}">
+          ${p.swatches.map(c => `<div style="background:${c}"></div>`).join('')}
+          ${p.isDefault ? '<div class="card-default-badge">DEFAULT ⭐</div>' : ''}
+        </div>
+        <div class="card-body">
+          <div class="card-head">
+            <span class="card-badge">${p.badge}</span>
+            <div class="card-name">${p.name}</div>
+          </div>
+          <div class="card-story">${p.story}</div>
+          <div class="card-palette-label">${p.swatchLabel}</div>
+          <div class="card-actions">
+            <a class="btn-open" href="${p.id}/preview.html">
+              미리보기 열기 <span class="arrow">→</span>
+            </a>
+            <button class="btn-secondary" data-copy="${p.id}" aria-label="프리셋 ID 복사">
+              📋 ID
+            </button>
+          </div>
+        </div>
+      </article>
+    `).join('');
+
+    list.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        const id = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(id);
+          showToast(`복사됨: ${id}`);
+        } catch {
+          showToast('복사 실패 — 수동으로 선택해주세요');
+        }
+      });
+    });
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('visible'), 1800);
+  }
+
+  function applyFilter() {
+    searchClear.classList.toggle('visible', state.filter.length > 0);
+    updateCount();
+    renderList();
+  }
+
+  searchInput.addEventListener('input', (e) => {
+    state.filter = e.target.value;
+    applyFilter();
+  });
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      searchInput.value = '';
+      state.filter = '';
+      applyFilter();
+      searchInput.blur();
+    }
+  });
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    state.filter = '';
+    applyFilter();
+    searchInput.focus();
+  });
+
+  updateCount();
+  renderList();
+</script>
+
+</body>
+</html>
