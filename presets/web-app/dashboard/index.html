@@ -4,6 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Design Presets · Web-App / Dashboard</title>
+<script>
+  // Auto-redirect narrow viewports to mobile.html unless explicitly opted out
+  (function () {
+    try {
+      var params = new URLSearchParams(location.search);
+      if (params.get('view') === 'desktop') return;
+      if (window.matchMedia('(max-width: 720px)').matches) {
+        var target = 'mobile.html' + location.search + location.hash;
+        location.replace(target);
+      }
+    } catch (e) {}
+  })();
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <style>
   /* ─────── Reset & viewport lock (fixes back-nav margin bug) ─────── */
@@ -622,10 +635,12 @@
     .controls::-webkit-scrollbar { display: none; }
     .grid-view {
       grid-template-columns: 1fr;
-      grid-template-rows: repeat(4, minmax(220px, 1fr));
+      grid-template-rows: repeat(4, auto);
       overflow-y: auto;
       overflow-x: hidden;
     }
+    /* Cell auto-sizes to 1440:900 iframe aspect (no vertical letterbox) */
+    .preset-stage { aspect-ratio: 1440 / 900; min-height: 180px; }
     .preset-cell-header { min-height: 44px; padding: 8px 12px; }
     .preset-name { font-size: 13px; }
     .preset-story { display: none; }

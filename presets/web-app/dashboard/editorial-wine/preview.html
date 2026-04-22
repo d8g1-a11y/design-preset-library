@@ -1629,6 +1629,32 @@
                 letter-spacing 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
   .cta:hover .cta-bg { opacity: 1; }
+
+  /* ─────── Mobile universal fallback (applies to all data-themes) ─────── */
+  @media (max-width: 720px) {
+    html, body { overflow-x: hidden !important; }
+    .canvas { padding-top: 0 !important; }
+    .app {
+      grid-template-columns: 1fr !important;
+      min-height: auto !important;
+    }
+    .sidebar {
+      border-right: none !important;
+      border-bottom: 1px solid rgba(128,128,128,0.15) !important;
+      padding: 18px 20px !important;
+    }
+    .stat-grid,
+    .result-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 10px !important;
+    }
+    .main { padding: 20px !important; }
+    .title-text { font-size: 28px !important; }
+    .tabs { flex-wrap: wrap !important; }
+  }
+  @media (max-width: 480px) {
+    .result-grid { grid-template-columns: 1fr !important; }
+  }
 </style>
 </head>
 <body data-theme="c">
